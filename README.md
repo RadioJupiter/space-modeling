@@ -19,6 +19,7 @@ pip install -r requirements.txt
 | `slip_history.py` | Summarizes slip across every consecutive pair of snapshots; writes `data/slip_summary.csv` and `slip_summary.png`. Counts only timed comparisons | Local snapshots |
 | `slip_by_provider.py` | Aggregates slip per rocket (parsed from launch name, since older list-mode snapshots omit provider); writes `data/slip_by_provider.csv` and the chart `slip_by_provider.png` (rockets with 2+ observations). Counts only timed comparisons | Local snapshots |
 | `slip_drift.py` | Cumulative NET drift per launch from first to last timed observation across all snapshots; writes `data/slip_drift.csv` and `slip_drift.png`. Timed NETs only | Local snapshots |
+| `precision_by_lead.py` | Share of upcoming NETs that are timed (hour or better) vs day/month placeholders, by lead time to launch, per snapshot and pooled; writes `data/precision_by_lead.csv` and `precision_by_lead.png` | Local snapshots |
 | `iss_passes.py` | ISS rise / peak / set over Spring, TX for the next 48 hours (America/Chicago) | [CelesTrak](https://celestrak.org) TLEs via Skyfield |
 | `kepler_check.py` | Fits `log(a / M^(1/3))` vs `log(P)` for confirmed exoplanets; Kepler predicts slope ≈ 2/3 | [NASA Exoplanet Archive TAP](https://exoplanetarchive.ipac.caltech.edu) |
 
@@ -31,6 +32,7 @@ python src/launch_slip.py --diff data/upcoming_2026-11-02.csv data/upcoming_2026
 python src/slip_history.py        # slip summary table + chart across all snapshots
 python src/slip_by_provider.py    # per-rocket slip table
 python src/slip_drift.py          # cumulative drift per launch
+python src/precision_by_lead.py   # how NET precision improves as launch nears
 python -m pytest tests            # unit tests for the slip statistics and precision filter
 python src/iss_passes.py
 python src/kepler_check.py
